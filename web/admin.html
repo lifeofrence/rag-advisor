@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Document Admin | Miva Academic Adviser</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --panel: #ffffff;
+      --ink: #132a26;
+      --muted: #5f736e;
+      --line: #dce6e2;
+      --brand: #0f5c4d;
+      --brand-strong: #0a463b;
+      --brand-soft: #e2f1ec;
+      --amber-bg: #fff7e6;
+      --amber-line: #f0c36d;
+      --amber-ink: #7a4d00;
+      --danger: #a33232;
+      --danger-soft: #fff4f4;
+      --shadow: 0 12px 32px rgba(15, 49, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body { min-height: 100dvh; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .topbar a {
+      color: var(--brand-strong);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      white-space: nowrap;
+    }
+
+    .topbar a:hover { background: var(--brand-soft); border-color: #b9d9cf; }
+
+    main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .card h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: -0.01em; }
+    .card .sub { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+    .session { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .session .who { margin: 0; font-size: 14px; }
+    .session .expiry { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+    .row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 220px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    input[type="password"],
+    input[type="file"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fbfdfc;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    input[type="password"]:focus { border-color: #8dc0b2; background: #fff; }
+    input[type="file"] { padding: 8px; }
+    input[type="file"]::file-selector-button {
+      border: 0;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 10px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 15px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover { background: var(--brand-strong); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    button.secondary {
+      background: var(--panel);
+      color: var(--brand-strong);
+      border: 1px solid var(--line);
+    }
+
+    button.secondary:hover { background: var(--brand-soft); border-color: #b9d9cf; }
+
+    button.danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #e7b8b8; }
+    button.danger:hover { background: #ffe9e9; }
+
+    button.small { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+    .status {
+      display: none;
+      margin-top: 12px;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid var(--line);
+      background: #fbfdfc;
+      color: var(--ink);
+    }
+
+    .status.show { display: block; }
+    .status.ok { background: var(--brand-soft); border-color: #b9d9cf; color: var(--brand-strong); }
+    .status.warn { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber-ink); }
+    .status.error { background: var(--danger-soft); border-color: #e7b8b8; color: var(--danger); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toolbar .counts { color: var(--muted); font-size: 12.5px; }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fbfa;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    td.name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    td.num { white-space: nowrap; color: var(--muted); }
+    td.actions { white-space: nowrap; }
+    td.actions button + button { margin-left: 6px; }
+
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pill.on { background: var(--brand-soft); color: var(--brand-strong); }
+    .pill.off { background: var(--amber-bg); color: var(--amber-ink); }
+
+    .empty {
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty strong { display: block; color: var(--ink); margin-bottom: 5px; font-size: 14px; }
+
+    @media (max-width: 620px) {
+      .topbar { padding: 11px 14px; }
+      .brand h1 { font-size: 15.5px; }
+      .brand p { font-size: 11px; }
+      main { padding: 16px 12px 40px; }
+      .card { padding: 15px; }
+      .field { min-width: 100%; }
+      .row button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">M</div>
+      <div>
+        <h1>Document Admin</h1>
+        <p>Upload, replace, and remove official PDFs</p>
+      </div>
+    </div>
+    <a href="/">Back to chat</a>
+  </header>
+
+  <main>
+    <section id="loginCard" class="card" aria-labelledby="login-title">
+      <h2 id="login-title">Admin sign in</h2>
+      <p class="sub">Sign in with the admin credentials configured on the server. Your session is kept in a signed, HttpOnly cookie.</p>
+      <form id="loginForm" class="row">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button id="loginButton" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="sessionCard" class="card" hidden aria-labelledby="session-title">
+      <div class="session">
+        <div>
+          <h2 id="session-title">Signed in</h2>
+          <p class="who">Signed in as <strong id="sessionUser"></strong></p>
+          <p id="sessionExpiry" class="expiry"></p>
+        </div>
+        <button id="logoutButton" class="secondary" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <section id="uploadCard" class="card" hidden aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload or replace a PDF</h2>
+      <p class="sub">The PDF is validated, saved in the documents directory, and the search index is rebuilt. Uploading a file with an existing name replaces that document.</p>
+      <form id="uploadForm" class="row">
+        <div class="field">
+          <label for="file">PDF document</label>
+          <input id="file" type="file" accept="application/pdf,.pdf" required>
+        </div>
+        <button id="uploadButton" type="submit">Upload and reindex</button>
+      </form>
+    </section>
+
+    <section id="documentsCard" class="card" hidden aria-labelledby="documents-title">
+      <h2 id="documents-title">Official documents</h2>
+      <p class="sub">Removing a PDF also rebuilds the index so its passages can no longer be retrieved.</p>
+      <div class="toolbar">
+        <span id="counts" class="counts">Sign in to load documents.</span>
+        <div class="row">
+          <button id="refreshButton" class="secondary small" type="button">Refresh</button>
+          <button id="reindexButton" class="secondary small" type="button">Rebuild index</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Status</th>
+              <th>Pages</th>
+              <th>Chunks</th>
+              <th>Size</th>
+              <th>Modified</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="documentRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty" hidden>
+          <strong>No documents yet</strong>
+          Upload an official PDF above to start building the knowledge base.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const loginForm = document.getElementById("loginForm");
+      const loginButton = document.getElementById("loginButton");
+      const usernameInput = document.getElementById("username");
+      const passwordInput = document.getElementById("password");
+      const logoutButton = document.getElementById("logoutButton");
+      const loginCard = document.getElementById("loginCard");
+      const sessionCard = document.getElementById("sessionCard");
+      const uploadCard = document.getElementById("uploadCard");
+      const documentsCard = document.getElementById("documentsCard");
+      const sessionUser = document.getElementById("sessionUser");
+      const sessionExpiry = document.getElementById("sessionExpiry");
+      const uploadForm = document.getElementById("uploadForm");
+      const fileInput = document.getElementById("file");
+      const uploadButton = document.getElementById("uploadButton");
+      const refreshButton = document.getElementById("refreshButton");
+      const reindexButton = document.getElementById("reindexButton");
+      const rows = document.getElementById("documentRows");
+      const emptyState = document.getElementById("emptyState");
+      const counts = document.getElementById("counts");
+      const statusBox = document.getElementById("status");
+
+      let busy = false;
+      let authenticated = false;
+
+      function setStatus(message, kind) {
+        statusBox.textContent = message || "";
+        statusBox.className = "status" + (message ? " show" : "") + (kind ? " " + kind : "");
+      }
+
+      function setBusy(value) {
+        busy = value;
+        loginButton.disabled = value;
+        uploadButton.disabled = value;
+        refreshButton.disabled = value;
+        reindexButton.disabled = value;
+        logoutButton.disabled = value;
+        document.querySelectorAll("[data-action]").forEach(function (button) {
+          button.disabled = value;
+        });
+      }
+
+      async function request(path, options) {
+        const settings = Object.assign({ credentials: "same-origin" }, options || {});
+        let response;
+        try {
+          response = await fetch(path, settings);
+        } catch (_) {
+          throw new Error("Could not reach the server.");
+        }
+        let data = null;
+        try { data = await response.json(); } catch (_) { data = null; }
+        if (!response.ok) {
+          if (response.status === 401) showLogin();
+          const detail = data && data.detail ? String(data.detail) : "Request failed with status " + response.status + ".";
+          throw new Error(detail);
+        }
+        return data;
+      }
+
+      function showLogin() {
+        authenticated = false;
+        loginCard.hidden = false;
+        sessionCard.hidden = true;
+        uploadCard.hidden = true;
+        documentsCard.hidden = true;
+        counts.textContent = "Sign in to load documents.";
+        rows.textContent = "";
+        emptyState.hidden = true;
+      }
+
+      function showAdmin(username, expiresAt) {
+        authenticated = true;
+        loginCard.hidden = true;
+        sessionCard.hidden = false;
+        uploadCard.hidden = false;
+        documentsCard.hidden = false;
+        sessionUser.textContent = username || "admin";
+        if (typeof expiresAt === "number") {
+          sessionExpiry.textContent = "Session expires " + humanDate(new Date(expiresAt * 1000).toISOString()) + ".";
+        } else {
+          sessionExpiry.textContent = "";
+        }
+      }
+
+      function humanSize(bytes) {
+        const value = Number(bytes) || 0;
+        if (value < 1024) return value + " B";
+        if (value < 1024 * 1024) return (value / 1024).toFixed(1) + " KB";
+        return (value / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function humanDate(value) {
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return "Unknown";
+        return date.toLocaleString();
+      }
+
+      function cell(text, className) {
+        const td = document.createElement("td");
+        if (className) td.className = className;
+        td.textContent = text;
+        return td;
+      }
+
+      function actionButton(label, action, name, className) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "small " + className;
+        button.textContent = label;
+        button.setAttribute("data-action", action);
+        button.setAttribute("data-name", name);
+        return button;
+      }
+
+      function renderDocuments(data) {
+        rows.textContent = "";
+        const documents = Array.isArray(data.documents) ? data.documents : [];
+        counts.textContent = documents.length + " document" + (documents.length === 1 ? "" : "s") + " · " + (data.total_chunks || 0) + " indexed chunks";
+        emptyState.hidden = documents.length !== 0;
+
+        documents.forEach(function (doc) {
+          const tr = document.createElement("tr");
+          tr.appendChild(cell(doc.name, "name"));
+
+          const statusCell = document.createElement("td");
+          const pill = document.createElement("span");
+          pill.className = "pill " + (doc.indexed ? "on" : "off");
+          pill.textContent = doc.indexed ? "Indexed" : "Not indexed";
+          statusCell.appendChild(pill);
+          tr.appendChild(statusCell);
+
+          tr.appendChild(cell(doc.pages === null || doc.pages === undefined ? "?" : String(doc.pages), "num"));
+          tr.appendChild(cell(String(doc.chunks || 0), "num"));
+          tr.appendChild(cell(humanSize(doc.size_bytes), "num"));
+          tr.appendChild(cell(humanDate(doc.modified), "num"));
+
+          const actions = document.createElement("td");
+          actions.className = "actions";
+          actions.appendChild(actionButton("Download", "download", doc.name, "secondary"));
+          actions.appendChild(actionButton("Delete", "delete", doc.name, "danger"));
+          tr.appendChild(actions);
+
+          rows.appendChild(tr);
+        });
+      }
+
+      async function loadDocuments() {
+        if (!authenticated) {
+          showLogin();
+          return;
+        }
+        setBusy(true);
+        try {
+          const data = await request("/admin/documents");
+          renderDocuments(data);
+          setStatus("Document list loaded.", "ok");
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function checkSession() {
+        try {
+          const data = await request("/admin/session");
+          if (!data.configured) {
+            showLogin();
+            setStatus("Admin login is not configured on the server. Set ADMIN_PASSWORD_HASH and ADMIN_SESSION_SECRET, then restart.", "warn");
+            return;
+          }
+          if (data.authenticated) {
+            showAdmin(data.username, data.expires_at);
+            await loadDocuments();
+          } else {
+            showLogin();
+            setStatus("Sign in to manage documents.", "warn");
+          }
+        } catch (error) {
+          showLogin();
+          setStatus(error.message, "error");
+        }
+      }
+
+      async function uploadDocument(event) {
+        event.preventDefault();
+        if (!authenticated) {
+          showLogin();
+          setStatus("Sign in first.", "warn");
+          return;
+        }
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          setStatus("Choose a PDF file to upload.", "warn");
+          return;
+        }
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+          setStatus("Only PDF files are accepted.", "error");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file, file.name);
+        setBusy(true);
+        setStatus("Uploading " + file.name + " and rebuilding the index. This can take a moment...", "warn");
+        try {
+          const data = await request("/admin/upload", { method: "POST", body: formData });
+          const action = data.replaced ? "Replaced" : "Uploaded";
+          setStatus(action + " " + data.uploaded + " · " + (data.pdfs || 0) + " PDFs, " + (data.chunks || 0) + " chunks indexed.", "ok");
+          uploadForm.reset();
+          await loadDocuments();
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function deleteDocument(name) {
+        if (!authenticated || busy) return;
+        if (!window.confirm("Delete " + name + " and remove its passages from the index?")) return;
+        setBusy(true);
+        setStatus("Deleting " + name + " and rebuilding the index...", "warn");
+        try {
+          await request("/admin/documents/" + encodeURIComponent(name), { method: "DELETE" });
+          setStatus("Deleted " + name + " and rebuilt the index.", "ok");
+          await loadDocuments();
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function downloadDocument(name) {
+        if (!authenticated || busy) return;
+        try {
+          const response = await fetch("/admin/documents/" + encodeURIComponent(name) + "/download", {
+            credentials: "same-origin"
+          });
+          if (!response.ok) {
+            if (response.status === 401) showLogin();
+            let data = null;
+            try { data = await response.json(); } catch (_) { data = null; }
+            throw new Error(data && data.detail ? String(data.detail) : "Download failed with status " + response.status + ".");
+          }
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+        } catch (error) {
+          setStatus(error.message, "error");
+        }
+      }
+
+      async function reindex() {
+        if (!authenticated || busy) return;
+        if (!window.confirm("Rebuild the entire search index from the documents directory?")) return;
+        setBusy(true);
+        setStatus("Rebuilding the search index...", "warn");
+        try {
+          const data = await request("/admin/reindex", { method: "POST" });
+          setStatus("Index rebuilt · " + (data.pdfs || 0) + " PDFs, " + (data.chunks || 0) + " chunks indexed.", "ok");
+          await loadDocuments();
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function login(event) {
+        event.preventDefault();
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+        if (!username || !password) {
+          setStatus("Enter your username and password.", "warn");
+          return;
+        }
+        setBusy(true);
+        setStatus("Signing in...", "warn");
+        try {
+          const data = await request("/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: username, password: password })
+          });
+          passwordInput.value = "";
+          showAdmin(data.username, Math.floor(Date.now() / 1000) + (data.expires_in || 0));
+          setStatus("Signed in.", "ok");
+          await loadDocuments();
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function logout() {
+        if (busy) return;
+        setBusy(true);
+        try {
+          await request("/admin/logout", { method: "POST" });
+          showLogin();
+          usernameInput.value = "";
+          passwordInput.value = "";
+          setStatus("Signed out.", "ok");
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      loginForm.addEventListener("submit", login);
+      logoutButton.addEventListener("click", logout);
+      uploadForm.addEventListener("submit", uploadDocument);
+      refreshButton.addEventListener("click", loadDocuments);
+      reindexButton.addEventListener("click", reindex);
+
+      rows.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const name = button.getAttribute("data-name");
+        const action = button.getAttribute("data-action");
+        if (action === "delete") deleteDocument(name);
+        if (action === "download") downloadDocument(name);
+      });
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>

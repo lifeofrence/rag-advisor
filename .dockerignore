@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+data/chroma
+data/huggingface
+data/logs.csv
+eval/results.csv
+eval/grading.csv
+eval/summary.md
+eval/ragas_results.csv
